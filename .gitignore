@@ -1,15 +1,14 @@
 *.iml
-.gradle
+.gradle/
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
-/build
+/build/
+/app/build/
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+app/google-services.json
+
+# Datos privados: cada uno los mantiene en su PC
+esp32_nutripaws/config.h

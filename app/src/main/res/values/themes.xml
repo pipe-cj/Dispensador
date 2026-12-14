@@ -1,9 +1,113 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Dispensador" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema Material 3 con la paleta de Nutri Paws. Autor: Jorge (sistema de diseño). -->
+<resources>
+    <style name="Theme.NutriPaws" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorPrimaryContainer">@color/primario_contenedor</item>
+        <item name="colorOnPrimaryContainer">@color/primario_oscuro</item>
+        <item name="colorSecondary">@color/texto</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorSecondaryContainer">@color/primario_contenedor</item>
+        <item name="colorOnSecondaryContainer">@color/primario_texto</item>
+        <item name="colorTertiary">@color/en_linea</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorSurface">@color/fondo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnSurfaceVariant">@color/texto_suave</item>
+        <item name="colorSurfaceContainerLowest">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_variante</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorOutlineVariant">@color/borde</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="textInputStyle">@style/NutriPaws.Campo</item>
+        <item name="materialButtonStyle">@style/NutriPaws.Boton</item>
+        <item name="bottomSheetDialogTheme">@style/NutriPaws.HojaAbajo</item>
     </style>
 
-    <style name="Theme.Dispensador" parent="Base.Theme.Dispensador" />
+    <style name="Theme.NutriPaws.Splash">
+        <item name="android:windowBackground">@color/primario_contenedor</item>
+    </style>
+
+    <!-- Campos de texto con bordes redondeados de 16 dp -->
+    <style name="NutriPaws.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="boxStrokeColor">@color/primario</item>
+        <item name="startIconTint">@color/primario</item>
+    </style>
+
+    <!-- Boton principal: naranjo, alto 56 dp, esquinas de 18 dp -->
+    <style name="NutriPaws.Boton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">18dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="NutriPaws.BotonTexto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/primario_texto</item>
+    </style>
+
+    <style name="NutriPaws.BotonContorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">18dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/borde</item>
+        <item name="android:textColor">@color/texto</item>
+    </style>
+
+    <!-- Selector Corto / Medio / Largo: el elegido queda oscuro -->
+    <style name="NutriPaws.BotonPorcion" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">60dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/selector_porcion_fondo</item>
+        <item name="android:textColor">@color/selector_porcion_texto</item>
+        <item name="strokeColor">@color/selector_porcion_borde</item>
+    </style>
+
+    <style name="NutriPaws.Titulo" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/texto</item>
+    </style>
+
+    <style name="NutriPaws.Subtitulo" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/texto_suave</item>
+    </style>
+
+    <style name="NutriPaws.Seccion" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textColor">@color/texto_suave</item>
+    </style>
+
+    <style name="NutriPaws.HojaAbajo" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/NutriPaws.HojaAbajo.Estilo</item>
+    </style>
+
+    <style name="NutriPaws.HojaAbajo.Estilo" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/fondo</item>
+    </style>
+    <style name="NutriPaws.IndicadorNav" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primario_contenedor</item>
+    </style>
 </resources>

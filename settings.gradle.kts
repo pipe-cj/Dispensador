@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Dispensador"
+rootProject.name = "NutriPaws"
 include(":app")
- 

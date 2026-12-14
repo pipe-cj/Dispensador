@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta de Nutri Paws (sistema de diseño de Jorge). Mismos colores que la maqueta. -->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="fondo">#FFF8F1</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_variante">#F4E9DF</color>
+    <color name="primario">#C2571A</color>
+    <color name="primario_claro">#F2994A</color>
+    <color name="primario_contenedor">#FFE3CC</color>
+    <color name="primario_texto">#A84A12</color>
+    <color name="primario_oscuro">#5A2A0C</color>
+    <color name="texto">#2D2118</color>
+    <color name="texto_suave">#6E5B4E</color>
+    <color name="borde">#EADBCD</color>
+    <color name="inactivo">#D8CBBF</color>
+    <color name="en_linea">#2F8F83</color>
+    <color name="en_linea_fondo">#DDF2EE</color>
+    <color name="en_linea_texto">#1F6E64</color>
+    <color name="bluetooth">#2A55A3</color>
+    <color name="bluetooth_fondo">#E6EEFB</color>
+    <color name="peligro">#B3361B</color>
+    <color name="peligro_fondo">#FBE4DC</color>
+    <color name="error">#B3261E</color>
+    <color name="blanco">#FFFFFF</color>
 </resources>

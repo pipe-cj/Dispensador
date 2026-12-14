@@ -1,122 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Registro: nombre, mascota, correo y clave. Autor: Tomas. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/margen">
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_boton_volver"
+            android:contentDescription="Volver"
+            android:src="@drawable/ic_atras"
+            app:tint="@color/texto" />
 
         <TextView
+            style="@style/NutriPaws.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="24dp"
-            android:text="Crear cuenta"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            android:layout_marginTop="18dp"
+            android:text="Crea tu cuenta" />
+
+        <TextView
+            style="@style/NutriPaws.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Así sabremos a quién saludar." />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilNombre"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nombre"
-            app:counterEnabled="true"
-            app:counterMaxLength="40">
+            android:hint="Tu nombre"
+            app:startIconDrawable="@drawable/ic_persona">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etNombre"
+                android:id="@+id/inNombre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints="name"
-                android:inputType="textPersonName|textCapWords"
-                android:maxLength="40"
-                android:maxLines="1" />
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName|textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMascota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Nombre de tu mascota"
+            app:startIconDrawable="@drawable/ic_huella">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inMascota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCorreo"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Correo">
+            android:hint="Correo"
+            app:startIconDrawable="@drawable/ic_correo">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etCorreo"
+                android:id="@+id/inCorreo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints="emailAddress"
-                android:inputType="textEmailAddress"
-                android:maxLines="1" />
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPassword"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:id="@+id/tilClave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="Contraseña"
             app:endIconMode="password_toggle"
-            app:helperText="Mínimo 8 caracteres, con letras y números"
-            app:helperTextEnabled="true">
+            app:startIconDrawable="@drawable/ic_candado">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etPassword"
+                android:id="@+id/inClave"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints="newPassword"
-                android:inputType="textPassword"
-                android:maxLength="64"
-                android:maxLines="1" />
+                android:imeOptions="actionNext"
+                android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/barraFuerza"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:max="4"
+            app:indicatorColor="@color/primario"
+            app:trackColor="@color/superficie_variante"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp" />
+
+        <TextView
+            android:id="@+id/txtFuerza"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Mínimo 8 caracteres, con letras y números"
+            android:textColor="@color/texto_suave"
+            android:textSize="12sp" />
+
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilConfirmar"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:id="@+id/tilRepetir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Repetir contraseña"
-            app:endIconMode="password_toggle">
+            android:hint="Repite la contraseña"
+            app:endIconMode="password_toggle"
+            app:startIconDrawable="@drawable/ic_candado">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etConfirmar"
+                android:id="@+id/inRepetir"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword"
-                android:maxLength="64"
-                android:maxLines="1" />
+                android:imeOptions="actionDone"
+                android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRegistrar"
+            android:id="@+id/btnCrear"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:text="Crear cuenta" />
 
-        <ProgressBar
+        <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/progreso"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
+            android:indeterminate="true"
             android:visibility="gone" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnVolverLogin"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/txtEntrar"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:text="Ya tengo cuenta" />
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="¿Ya tienes cuenta? Entrar"
+            android:textColor="@color/primario_texto"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>

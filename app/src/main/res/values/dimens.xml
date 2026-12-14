@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margen">24dp</dimen>
+    <dimen name="radio_tarjeta">22dp</dimen>
+    <dimen name="borde_fino">1dp</dimen>
+    <dimen name="borde_grueso">2dp</dimen>
+</resources>

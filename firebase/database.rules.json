@@ -1,0 +1,103 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "usuarios": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['nombre', 'correo'])",
+        "nombre": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40" },
+        "correo": { ".validate": "newData.isString() && newData.val().toLowerCase() === auth.token.email.toLowerCase()" },
+        "mascota": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+        "actual": { ".validate": "newData.isString() && newData.val().matches(/^DISP-[0-9]{1,4}$/)" },
+        "dispensadores": {
+          "$id": { ".validate": "$id.matches(/^DISP-[0-9]{1,4}$/) && newData.val() === true" }
+        },
+        "$otro": { ".validate": false }
+      }
+    },
+
+    "dispositivos": {
+      ".read": false,
+      ".write": false
+    },
+
+    "claves": {
+      ".read": false,
+      ".write": false
+    },
+
+    "dispensadores": {
+      "$id": {
+        ".read": "auth != null && (data.child('miembros').child(auth.uid).exists() || root.child('dispositivos').child(auth.uid).child('dispensadorId').val() === $id)",
+
+        "miembros": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (root.child('claves').child($id).child('pin').exists() && newData.child('pin').val() === root.child('claves').child($id).child('pin').val()))",
+            ".validate": "newData.hasChildren(['nombre', 'pin', 'desde'])",
+            "nombre": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40" },
+            "pin": { ".validate": "newData.isString()" },
+            "desde": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+            "$otro": { ".validate": false }
+          }
+        },
+
+        "info": {
+          ".write": "auth != null && data.parent().child('miembros').child(auth.uid).exists()",
+          "mascota": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+          "$otro": { ".validate": false }
+        },
+
+        "estado": {
+          ".write": "auth != null && root.child('dispositivos').child(auth.uid).child('dispensadorId').val() === $id",
+          "enLinea": { ".validate": "newData.isBoolean()" },
+          "ultimaConexion": { ".validate": "newData.isNumber()" },
+          "ultimaRacion": { ".validate": "newData.isNumber()" },
+          "ultimaPorcion": { ".validate": "newData.val() === 'corto' || newData.val() === 'medio' || newData.val() === 'largo'" },
+          "rssi": { ".validate": "newData.isNumber()" },
+          "ip": { ".validate": "newData.isString() && newData.val().length <= 45" },
+          "version": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "$otro": { ".validate": false }
+        },
+
+        "comando": {
+          ".write": "auth != null && (data.parent().child('miembros').child(auth.uid).exists() || root.child('dispositivos').child(auth.uid).child('dispensadorId').val() === $id)",
+          ".validate": "!newData.exists() || newData.hasChildren(['porcion', 'uid', 'timestamp'])",
+          "porcion": { ".validate": "newData.val() === 'corto' || newData.val() === 'medio' || newData.val() === 'largo'" },
+          "uid": { ".validate": "newData.val() === auth.uid" },
+          "timestamp": { ".validate": "newData.val() === now" },
+          "$otro": { ".validate": false }
+        },
+
+        "horarios": {
+          ".write": "auth != null && data.parent().child('miembros').child(auth.uid).exists()",
+          "$hId": {
+            ".validate": "newData.hasChildren(['hora', 'porcion', 'dias', 'activo'])",
+            "hora": { ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)" },
+            "porcion": { ".validate": "newData.val() === 'corto' || newData.val() === 'medio' || newData.val() === 'largo'" },
+            "dias": { ".validate": "newData.isString() && newData.val().matches(/^[01]{7}$/)" },
+            "activo": { ".validate": "newData.isBoolean()" },
+            "$otro": { ".validate": false }
+          }
+        },
+
+        "historial": {
+          ".indexOn": ["fecha"],
+          "$eId": {
+            ".write": "auth != null && root.child('dispositivos').child(auth.uid).child('dispensadorId').val() === $id && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['fecha', 'porcion', 'origen'])",
+            "fecha": { ".validate": "newData.isNumber()" },
+            "porcion": { ".validate": "newData.val() === 'corto' || newData.val() === 'medio' || newData.val() === 'largo'" },
+            "origen": { ".validate": "newData.val() === 'wifi' || newData.val() === 'bluetooth' || newData.val() === 'horario' || newData.val() === 'serial'" },
+            "uid": { ".validate": "newData.isString()" },
+            "$otro": { ".validate": false }
+          }
+        },
+
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}

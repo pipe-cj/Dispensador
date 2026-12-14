@@ -1,17 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Horarios programados. Autor: Luis. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/lista"
-        android:layout_width="match_parent" android:layout_height="match_parent"
-        android:padding="12dp" android:clipToPadding="false"/>
-    <TextView android:id="@+id/vacio" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_gravity="center"
-        android:gravity="center" android:padding="32dp" android:visibility="gone"
-        android:text="Aún no hay horarios.\nToca + para programar la primera comida."/>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/margen"
+        android:paddingTop="@dimen/margen">
+
+        <TextView
+            style="@style/NutriPaws.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Horarios" />
+
+        <TextView
+            style="@style/NutriPaws.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="El dispensador los cumple aunque el celular esté apagado. Desliza para borrar." />
+
+        <TextView
+            android:id="@+id/vacio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="Aún no hay horarios. Toca + para crear el primero."
+            android:textColor="@color/texto_suave"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="96dp" />
+    </LinearLayout>
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAgregar" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_gravity="bottom|end"
-        android:layout_margin="20dp" android:contentDescription="Agregar horario"
-        android:src="@android:drawable/ic_input_add" app:backgroundTint="@color/amber"/>
+        android:id="@+id/fabAgregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/margen"
+        android:contentDescription="Agregar horario"
+        android:src="@drawable/ic_agregar"
+        app:backgroundTint="@color/primario"
+        app:tint="@color/blanco" />
 </FrameLayout>

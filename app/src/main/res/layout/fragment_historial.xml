@@ -1,11 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/lista"
-        android:layout_width="match_parent" android:layout_height="match_parent"
-        android:padding="12dp" android:clipToPadding="false"/>
-    <TextView android:id="@+id/vacio" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_gravity="center"
-        android:gravity="center" android:padding="32dp" android:visibility="gone"
-        android:text="Aún no hay raciones.\nCuando dispenses, aparecerán aquí."/>
-</FrameLayout>
+<!-- Historial de raciones agrupado por dia. Autor: Luis. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/margen"
+    android:paddingTop="@dimen/margen">
+
+    <TextView
+        style="@style/NutriPaws.Titulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Historial" />
+
+    <TextView
+        android:id="@+id/txtSubtitulo"
+        style="@style/NutriPaws.Subtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Raciones del dispensador" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/grupoFiltro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipTodo"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Todo" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipHorarios"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Horarios" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipAMano"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A mano" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:id="@+id/vacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="Todavía no hay raciones registradas."
+        android:textColor="@color/texto_suave"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp" />
+</LinearLayout>

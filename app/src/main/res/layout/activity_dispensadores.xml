@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mis dispensadores: elegir cual ver, enlazar otro o quitar. Autor: Pipe. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:orientation="vertical"
+    android:padding="@dimen/margen">
+
+    <ImageButton
+        android:id="@+id/btnVolver"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_boton_volver"
+        android:contentDescription="Volver"
+        android:src="@drawable/ic_atras"
+        app:tint="@color/texto" />
+
+    <TextView
+        style="@style/NutriPaws.Titulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Mis dispensadores" />
+
+    <TextView
+        style="@style/NutriPaws.Subtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Toca uno para verlo en Inicio. La app elige sola si usa WiFi o Bluetooth." />
+
+    <TextView
+        android:id="@+id/txtVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="Aún no tienes dispensadores enlazados."
+        android:textColor="@color/texto_suave"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEnlazar"
+        style="@style/NutriPaws.BotonContorno"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Enlazar otro dispensador"
+        app:icon="@drawable/ic_agregar"
+        app:iconTint="@color/primario" />
+</LinearLayout>

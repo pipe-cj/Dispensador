@@ -1,12 +1,17 @@
 package com.example.dispensador.ui
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.dispensador.R
+import com.example.dispensador.aviso.Avisos
 import com.example.dispensador.data.EstadoApp
+import com.example.dispensador.data.Prefs
 import com.example.dispensador.data.Repo
 import com.example.dispensador.databinding.ActivityMainBinding
 import com.example.dispensador.ui.ajustes.AjustesFragment
@@ -18,10 +23,16 @@ import com.example.dispensador.ui.setup.EnlazarActivity
 /**
  * Pantalla principal con la barra de abajo: Inicio, Horarios, Historial y Ajustes.
  * Los cuatro fragments se crean una vez y se muestran u ocultan, asi no se pierde nada al cambiar.
+ * Al abrirse enciende los avisos de raciones programadas (pide el permiso una vez en Android 13+)
+ * y, si se abrio tocando un aviso, muestra el Historial.
  * Autor: Pipe (integracion y navegacion).
  */
 class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
+
+    private val pedirPermisoAvisos = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        Avisos.iniciarSiCorresponde(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -58,6 +69,28 @@ class MainActivity : AppCompatActivity() {
             true
         }
         mostrar(tagDe(b.navegacion.selectedItemId))
+
+        if (savedInstanceState == null) abrirDesdeAviso(intent)
+        encenderAvisos()
+    }
+
+    /** Si se toco un aviso de racion: cambia a ese dispensador y muestra el Historial. */
+    private fun abrirDesdeAviso(i: Intent?) {
+        if (i?.getStringExtra(Avisos.EXTRA_ABRIR) != Avisos.ABRIR_HISTORIAL) return
+        val id = i.getStringExtra(Avisos.EXTRA_DISPENSADOR)
+        if (id != null && id != EstadoApp.perfil.value?.dispensadorVisible) Repo.elegirDispensador(id)
+        b.navegacion.selectedItemId = R.id.nav_historial
+        i.removeExtra(Avisos.EXTRA_ABRIR)
+    }
+
+    private fun encenderAvisos() {
+        val falta = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Avisos.puedeNotificar(this)
+        if (falta && Prefs.avisosActivos(this) && !Prefs.permisoAvisosPedido(this)) {
+            Prefs.marcarPermisoAvisosPedido(this)
+            pedirPermisoAvisos.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            Avisos.iniciarSiCorresponde(this)
+        }
     }
 
     private fun tagDe(itemId: Int) = when (itemId) {

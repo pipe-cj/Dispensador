@@ -51,11 +51,31 @@ Varias cuentas pueden compartir un mismo dispensador, y una cuenta puede tener v
 - *Código y PIN de la app* (DISP-01 + 6 números): el código está en `config.h`; el PIN lo inventa quien
   administra y lo escribe en `claves/DISP-01/pin`. El ESP32 no lo genera ni lo conoce.
 
+## Avisos de raciones programadas
+
+Cada vez que el dispensador entrega una ración **por horario**, el teléfono muestra
+"Comida servida a (mascota) · Ración programada de las 08:00 · porción Medio". Al tocarlo se abre el Historial.
+
+- **Gratis:** no usa Cloud Functions ni push desde un servidor (el plan Spark no los tiene). El ESP32 ya anota
+  cada ración en `historial` con `origen = "horario"`; un servicio de la app (`aviso/ServicioAvisos.kt`)
+  escucha las últimas raciones de cada dispensador enlazado y lanza la notificación desde el mismo teléfono.
+  No hubo que cambiar el firmware ni las reglas.
+- **Con la app cerrada:** el servicio sigue corriendo y deja un aviso fijo y silencioso, "Nutri Paws está atento".
+  Android lo exige. Se vuelve a encender solo al reiniciar el teléfono.
+- **Permiso:** Android 13 o más nuevo pregunta una vez si se permiten notificaciones. Se puede encender o apagar en
+  Ajustes → *Avisos de raciones programadas*.
+- **Límites:** si se fuerza el cierre de la app, o el teléfono tiene un ahorro de batería muy agresivo (Xiaomi,
+  Huawei, Oppo), Android puede cortar el servicio. En esos teléfonos conviene poner Nutri Paws como
+  "Sin restricciones" en Ajustes del teléfono → Batería. Si el ESP32 estaba sin internet, el aviso llega cuando se reconecta.
+  No se avisa de raciones de hace más de 30 minutos (por ejemplo, tras tener el teléfono apagado).
+
+**Cómo probarlo:** creen un horario para dentro de 2 minutos en la pestaña Horarios, cierren la app y esperen.
+
 ## Pruebas automáticas
 
 En Android Studio: clic derecho en `app/src/test` → *Run tests*, o `./gradlew test`.
-Son 37 pruebas de la lógica (validaciones, días y horarios, comandos Bluetooth, rutas de Firebase,
-próxima comida, historial, perfil y estado). Pasaron 37 de 37 fuera de Android Studio.
+Son 45 pruebas de la lógica (validaciones, días y horarios, comandos Bluetooth, rutas de Firebase,
+próxima comida, historial, perfil, estado y avisos de raciones). Pasaron 45 de 45 fuera de Android Studio.
 
 ## Estructura
 
@@ -64,6 +84,7 @@ app/src/main/java/com/example/dispensador/
   logica/      Kotlin puro, con pruebas (no depende de Android)
   data/        Repo (Firebase Auth y Database), EstadoApp (datos en vivo), Prefs
   bluetooth/   Conexión SPP con el ESP32 y permisos
+  aviso/       Avisos de raciones programadas: servicio en primer plano y arranque al reiniciar
   ui/          Splash, auth/, setup/ (enlazar, WiFi), inicio/, horarios/, historial/, ajustes/
 app/src/main/res/  Tema, colores, íconos y pantallas XML
 firebase/database.rules.json  Reglas v3

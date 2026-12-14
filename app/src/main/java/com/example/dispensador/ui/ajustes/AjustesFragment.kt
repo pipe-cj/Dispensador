@@ -1,7 +1,10 @@
 package com.example.dispensador.ui.ajustes
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.example.dispensador.R
+import com.example.dispensador.aviso.Avisos
 import com.example.dispensador.bluetooth.BluetoothDispensador
 import com.example.dispensador.bluetooth.PermisosBluetooth
 import com.example.dispensador.data.EstadoApp
@@ -29,8 +33,8 @@ import com.google.android.material.snackbar.Snackbar
 
 /**
  * Ajustes: perfil (nombre y contraseña), nombre de la mascota, dispensadores enlazados,
- * personas con acceso, WiFi del dispensador, prueba de Bluetooth y cerrar sesion.
- * Autor: Luis (ajustes y Bluetooth). Cambio de contraseña: Tomas.
+ * personas con acceso, WiFi del dispensador, prueba de Bluetooth, avisos de raciones y cerrar sesion.
+ * Autor: Luis (ajustes y Bluetooth). Cambio de contraseña: Tomas. Avisos: Pipe.
  */
 class AjustesFragment : Fragment() {
     private var _b: FragmentAjustesBinding? = null
@@ -39,6 +43,11 @@ class AjustesFragment : Fragment() {
     private val pedirPermiso = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (PermisosBluetooth.concedidos(requireContext())) probarBluetooth()
         else aviso("Sin el permiso de Bluetooth no podemos probar la conexión")
+    }
+
+    private val pedirPermisoAvisos = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) avisoPermisoAvisos()
+        actualizarAvisos()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, s: Bundle?): View {
@@ -52,6 +61,9 @@ class AjustesFragment : Fragment() {
         fila(b.filaPersonas, R.drawable.ic_grupo, R.drawable.bg_icono_neutro, R.color.texto_suave, "Personas con acceso")
         fila(b.filaWifi, R.drawable.ic_wifi, R.drawable.bg_icono_en_linea, R.color.en_linea_texto, "WiFi del dispensador", "Cambiar la red por Bluetooth")
         fila(b.filaBluetooth, R.drawable.ic_bluetooth, R.drawable.bg_icono_bluetooth, R.color.bluetooth, "Probar Bluetooth", "Revisa que el dispensador responda")
+        fila(b.filaAvisos, R.drawable.ic_campana, R.drawable.bg_icono_primario, R.color.primario_texto, "Avisos de raciones programadas")
+        b.filaAvisos.imgFlecha.isVisible = false
+        b.filaAvisos.swActivo.isVisible = true
         fila(b.filaClave, R.drawable.ic_candado, R.drawable.bg_icono_neutro, R.color.texto_suave, "Cambiar contraseña")
         fila(b.filaSalir, R.drawable.ic_salir, R.drawable.bg_icono_peligro, R.color.peligro, "Cerrar sesión")
         b.filaSalir.txtTitulo.setTextColor(requireContext().getColor(R.color.peligro))
@@ -69,6 +81,7 @@ class AjustesFragment : Fragment() {
             if (PermisosBluetooth.concedidos(requireContext())) probarBluetooth()
             else pedirPermiso.launch(PermisosBluetooth.necesarios)
         }
+        b.filaAvisos.root.setOnClickListener { cambiarAvisos() }
         b.filaClave.root.setOnClickListener { cambiarClave() }
         b.filaSalir.root.setOnClickListener { salir() }
 
@@ -90,6 +103,62 @@ class AjustesFragment : Fragment() {
             b.filaPersonas.txtDetalle.text = if (nombres.isEmpty()) "Solo tú" else nombres.joinToString(", ")
         }
         b.txtVersion.text = "Nutri Paws 2.0 · Pipe, Tomás, Jorge y Luis · INACAP"
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Puede volver de Ajustes del telefono con el permiso recien dado.
+        actualizarAvisos()
+    }
+
+    // ---------- Avisos de raciones programadas (Pipe) ----------
+
+    private fun cambiarAvisos() {
+        val ctx = requireContext()
+        val encender = !(Prefs.avisosActivos(ctx) && Avisos.puedeNotificar(ctx))
+        Prefs.guardarAvisosActivos(ctx, encender)
+        if (encender && !Avisos.puedeNotificar(ctx)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                (!Prefs.permisoAvisosPedido(ctx) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
+            ) {
+                Prefs.marcarPermisoAvisosPedido(ctx)
+                pedirPermisoAvisos.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
+            }
+            avisoPermisoAvisos()
+        }
+        actualizarAvisos()
+        if (encender && Avisos.puedeNotificar(ctx)) aviso("Listo. Te avisaremos cuando salga una ración programada.")
+        if (!encender) aviso("Avisos apagados en este teléfono")
+    }
+
+    /** Muestra el estado real del interruptor y enciende o apaga el servicio. */
+    private fun actualizarAvisos() {
+        val ctx = context ?: return
+        val b = _b ?: return
+        val activos = Prefs.avisosActivos(ctx)
+        val permiso = Avisos.puedeNotificar(ctx)
+        b.filaAvisos.swActivo.isChecked = activos && permiso
+        b.filaAvisos.txtDetalle.text = when {
+            !activos -> "Apagados en este teléfono"
+            !permiso -> "Falta permitir notificaciones"
+            else -> "Te avisamos al instante, aunque la app esté cerrada"
+        }
+        Avisos.iniciarSiCorresponde(ctx)
+    }
+
+    /** Android ya no muestra la pregunta: el permiso se da a mano en Ajustes del telefono. */
+    private fun avisoPermisoAvisos() {
+        val v = view ?: return
+        Snackbar.make(v, "Permite las notificaciones de Nutri Paws para recibir los avisos", Snackbar.LENGTH_LONG)
+            .setAnchorView(requireActivity().findViewById(R.id.navegacion))
+            .setAction("Abrir") {
+                startActivity(
+                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().packageName)
+                )
+            }
+            .show()
     }
 
     private fun fila(f: FilaAjusteBinding, icono: Int, fondo: Int, color: Int, titulo: String, detalle: String? = null) {

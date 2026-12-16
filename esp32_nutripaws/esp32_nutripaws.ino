@@ -170,12 +170,70 @@ bool horaLocal(struct tm& t) {
 // ---------------------------------------------------------------------
 // Servo
 // ---------------------------------------------------------------------
+// El SG90 no informa su posicion, asi que no sabemos si un grano quedo
+// trabado en la compuerta. Por eso, despues de cada cierre:
+//   1) "sacude": abre unos grados y vuelve a cerrar (SACUDIDAS_CIERRE veces)
+//      para soltar un grano que haya quedado apretado;
+//   2) suelta el servo (detach). Sin senal el servo deja de forzarse, asi no
+//      hace "du du du", no se calienta y no se quema si algo quedo trabado.
+// Antes de cada movimiento se vuelve a conectar (attach).
+// Si la compuerta se abriera sola por el peso de la comida, pon
+// SOLTAR_SERVO en 0 en config.h y el servo queda sujetando como antes.
+#ifndef SACUDIDAS_CIERRE
+#define SACUDIDAS_CIERRE    2       // veces que abre un poco y vuelve a cerrar
+#endif
+#ifndef GRADOS_SACUDIDA
+#define GRADOS_SACUDIDA     25      // cuanto abre en cada sacudida (grados)
+#endif
+#ifndef MS_SACUDIDA
+#define MS_SACUDIDA         150     // cuanto espera en cada movimiento de la sacudida
+#endif
+#ifndef MS_LLEGAR_CIERRE
+#define MS_LLEGAR_CIERRE    400     // tiempo para que la compuerta alcance a cerrar
+#endif
+#ifndef SOLTAR_SERVO
+#define SOLTAR_SERVO        1       // 1 = soltar el servo al terminar; 0 = dejarlo sujetando
+#endif
+
+// Angulo "un poco abierto", hacia el lado en que abre (sirve aunque el servo este invertido).
+int anguloSacudida() {
+  int dir = (ANGULO_ABIERTO > ANGULO_CERRADO) ? 1 : -1;
+  int a = ANGULO_CERRADO + dir * GRADOS_SACUDIDA;
+  return constrain(a, 0, 180);
+}
+
+void conectarServo() {
+  if (!servo.attached()) {
+    servo.setPeriodHertz(50);
+    servo.attach(PIN_SERVO, 500, 2400);
+  }
+}
+
+void soltarServo() {
+#if SOLTAR_SERVO
+  servo.detach();
+#endif
+}
+
+// Cierra, sacude para soltar un grano y suelta el servo.
+void cerrarCompuerta() {
+  servo.write(ANGULO_CERRADO);
+  delay(MS_LLEGAR_CIERRE);
+  for (int i = 0; i < SACUDIDAS_CIERRE; i++) {
+    servo.write(anguloSacudida());
+    delay(MS_SACUDIDA);
+    servo.write(ANGULO_CERRADO);
+    delay(MS_SACUDIDA + 100);
+  }
+  soltarServo();
+}
+
 void moverCompuerta(char letra) {
   digitalWrite(PIN_LED, HIGH);
+  conectarServo();
   servo.write(ANGULO_ABIERTO);
   delay(msPorcion(letra));
-  servo.write(ANGULO_CERRADO);
-  delay(400);  // tiempo para que la compuerta alcance a cerrar
+  cerrarCompuerta();
 }
 
 // Cumple una racion, responde por donde llego y la deja lista para el historial.
@@ -750,9 +808,10 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   digitalWrite(PIN_LED, LOW);
 
-  servo.setPeriodHertz(50);
-  servo.attach(PIN_SERVO, 500, 2400);
+  conectarServo();
   servo.write(ANGULO_CERRADO);
+  delay(MS_LLEGAR_CIERRE);
+  soltarServo();  // en reposo el servo queda suelto y no se fuerza
 
   colaDispensar = xQueueCreate(8, sizeof(Racion));
   colaReportar = xQueueCreate(16, sizeof(Racion));

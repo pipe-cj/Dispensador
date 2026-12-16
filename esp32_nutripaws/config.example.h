@@ -52,6 +52,13 @@
 #define MS_MEDIO            600
 #define MS_LARGO            1000
 
+// Compuerta trabada: despues de cerrar, abre un poco y vuelve a cerrar
+// para soltar un grano, y luego suelta el servo para que no se fuerce.
+// Si no los pones, el programa usa estos mismos valores.
+#define SACUDIDAS_CIERRE    2       // 0 = sin sacudida
+#define GRADOS_SACUDIDA     25
+#define SOLTAR_SERVO        1       // 0 = el servo queda sujetando la compuerta
+
 // ---------------------------------------------------------------------
 // 5) Ajustes finos (normalmente no se tocan)
 // ---------------------------------------------------------------------

@@ -67,6 +67,7 @@ app/src/main/java/com/example/dispensador/
   ui/          Splash, auth/, setup/ (enlazar, WiFi), inicio/, horarios/, historial/, ajustes/
 app/src/main/res/  Tema, colores, íconos y pantallas XML
 firebase/database.rules.json  Reglas v3
+web/               Versión web para iPhone (ver web/README.md)
 ```
 
 ## Quién hizo qué

@@ -12,3 +12,8 @@ app/google-services.json
 
 # Datos privados: cada uno los mantiene en su PC
 esp32_nutripaws/config.h
+
+# Version web: datos del proyecto de Firebase y archivos del deploy
+web/firebase-config.js
+.firebaserc
+.firebase/
